@@ -145,30 +145,49 @@ Diventano a tutti gli effetti variabili ambientali all'interno della shell del c
 docker compose run -e DEBUG=1 web python console.py
 ```
 
-Per ovviare a queste limitazioni Docker dispone del meccanismo dei *secrets*.
-
-Invece di passare il valore come variabile ambientale, docker monta un file testuale indicato nel percorso /run/secrets/, il quale contiene il dato da passare.
+oppure
 
 ```bash
-
+docker compose run --env-file .env web python console.py
 ```
 
-// Nota: I secrets vengono passati a buildtime o run time? Esplicitalo
+Per ovviare a queste limitazioni Docker dispone del meccanismo dei *secrets*.
+
+Invece di passare il valore come variabile ambientale, docker monta un file testuale in Read Only percorso /run/secrets/, il quale contiene il dato da passare.
+
+Usando un compose file esiste la sezione `secrets`:
+
+```yaml
+services:
+  myapp:
+    image: myapp:latest
+    secrets:
+      - my_secret
+secrets:
+  my_secret:
+    file: ./my_secret.txt
+```
+
+Se invece si vuole lanciare il container da CLI, basterà fare un bind mount:
+
+```bash
+docker run -v ./my_secret.txt:/run/secrets/my_secret:ro myapp
+```
 
 ## Cos'è una Docker Network
 Una Docker Network è una rete virtuale, locale al sistema host, gestita da Docker, usata per mettere in comunicazione due o più container Docker tramite i protocolli tcp/ip.
 
-## Docker Volumes vs Bind Volumes
+## Docker Volumes vs Bind Mounts
 
 I Named Volumes (o Docker Volumes) sono volumi di dati gestiti da Docker, che ne salva un DB interno, montati nel sistema host sotto i permessi dell'utente Docker.
 
-Invece i Bind Volumessss seguono il percorso inverso: nascono come cartelle o volumi sul sistema host, che all'avvio del container vengono montati come volumi al suo interno, sovrascrivendo eventuali file preesistenti.
+Invece i Bind Mounts seguono il percorso inverso: nascono come cartelle o volumi sul sistema host, che all'avvio del container vengono montati come volumi al suo interno, sovrascrivendo eventuali file preesistenti.
 
 Entrambi i metodi vengono utilizzati per garantire la persistenza dei dati, e permettere la modifica di file e cartelle presenti nel container direttamente dal sistema host.
 
-Le differenze risiedono nel modo in cui nascono e vengono gestiti i dati, e spesso è preferibile usare i Docker Volumes, perché possono essere gestiti naturalmente tramite la cli di docker per ispezionarli, listarli, fare backup e tanto altro, giàcché Docker ne conserva un database. Invece docker non è a conoscenza dei bind Volumes, quindi sono meno gestibili.
+Le differenze risiedono nel modo in cui nascono e vengono gestiti i dati, e spesso è preferibile usare i Docker Volumes, perché possono essere gestiti naturalmente tramite la cli di docker per ispezionarli, listarli, fare backup e tanto altro, giàcché Docker ne conserva un database. Invece docker non è a conoscenza dei bind mounts, quindi sono meno gestibili.
 
-// Nota: approfondisci pro e contro 
+// Nota: approfondisci pro e contro , magari fai una tabella - guarda [questo](https://www.geeksforgeeks.org/devops/docker-volume-vs-bind-mount/)
 
 # Resources
 
