@@ -27,6 +27,7 @@ altre cose che si imparano (da redigere):
 ## Dipendenze:
 - `Docker v. 29+`
 - `Make v. 4+`
+- `Docker BuildKit`
 
 ## Per installare il progetto:
 ```bash
@@ -114,12 +115,60 @@ sono solo appunti per ora
 ### Dipendenza dei servizi (?)
 
 ## Docker, perchè non è una VM
+Una macchina virtuale emula l'intero sistema operativo, oltre che tutti i componenti fisici della macchina emulata. Questo porta a un grande dispendio di risorse, sia computazionali, che di memoria e archiviazione.
+
+Al contrario un container, come quelli prodotti e gestiti da Docker, non emulano l'hardware ma si appoggiano a quello della macchina host, e quindi ne condividono anche il kernel.
+
+In questa maniera il consumo di risorse è ridotto al minimo, perchè il container virtualizza solo le componenti OS necessarie al suo funzionamento, non ostante si riesca comunque a ottenere un isolamento dal filesystem ospitante.
+
+La natura dei container, però, è effimera.
+
+Allora devo rifare tutto d'accapo ogni volta? No! Parti da una immagine!
+
+Una *immagine* consiste in una rappresentazione *immutabile* dello stato iniziale di un *container* che parta da quella immagine, un po' come un programma compilato.
+Quindi nell'immagine saranno presenti tutti i pacchetti e le istruzioni necessari(e) al corretto funzionamento del container da avviare.
+
+Le modifiche che effettuiamo all'interno del container, invece, vivono solo durante l'esecuzione del container stesso. Per questo i container sono definiti *effimeri*.
+
+Per garantire la persistenza dei dati Docker dispone del meccanismo dei Named Volumes e dei Bind Volumes, che esporrò in seguito.
 
 ## Secrets o variabili ambientali?
+All'avvio di uno o più container Docker si potrebbe desiderare di passare dati dall'esterno, per sovrascrivere i valori di default.
+
+I due principali modi per farlo sono: **Variabili Ambientali** e **Docker Secrets**
+
+Le variabili d'ambiente sono idonee per la maggior parte delle situazioni, si passano come singole variabili o come file contenente più variabili all'avvio del container da cli o nel compose file.
+
+Diventano a tutti gli effetti variabili ambientali all'interno della shell del container, e di conseguenza possono esserne letti i valori dal suo ambiente, questo può essere problematico nel caso di valori sensibili come password di database o dati personali.
+
+```bash
+docker compose run -e DEBUG=1 web python console.py
+```
+
+Per ovviare a queste limitazioni Docker dispone del meccanismo dei *secrets*.
+
+Invece di passare il valore come variabile ambientale, docker monta un file testuale indicato nel percorso /run/secrets/, il quale contiene il dato da passare.
+
+```bash
+
+```
+
+// Nota: I secrets vengono passati a buildtime o run time? Esplicitalo
 
 ## Cos'è una Docker Network
+Una Docker Network è una rete virtuale, locale al sistema host, gestita da Docker, usata per mettere in comunicazione due o più container Docker tramite i protocolli tcp/ip.
 
 ## Docker Volumes vs Bind Volumes
+
+I Named Volumes (o Docker Volumes) sono volumi di dati gestiti da Docker, che ne salva un DB interno, montati nel sistema host sotto i permessi dell'utente Docker.
+
+Invece i Bind Volumessss seguono il percorso inverso: nascono come cartelle o volumi sul sistema host, che all'avvio del container vengono montati come volumi al suo interno, sovrascrivendo eventuali file preesistenti.
+
+Entrambi i metodi vengono utilizzati per garantire la persistenza dei dati, e permettere la modifica di file e cartelle presenti nel container direttamente dal sistema host.
+
+Le differenze risiedono nel modo in cui nascono e vengono gestiti i dati, e spesso è preferibile usare i Docker Volumes, perché possono essere gestiti naturalmente tramite la cli di docker per ispezionarli, listarli, fare backup e tanto altro, giàcché Docker ne conserva un database. Invece docker non è a conoscenza dei bind Volumes, quindi sono meno gestibili.
+
+// Nota: approfondisci pro e contro 
 
 # Resources
 
