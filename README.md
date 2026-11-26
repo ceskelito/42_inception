@@ -215,6 +215,10 @@ Le differenze risiedono nel modo in cui nascono e vengono gestiti i dati, e spes
 
 [TLS Configurator for nginx](https://configurator.tlsref.org/)
 
+[What are .crt and .key Files](https://sslinsights.com/what-are-crt-and-key-files/)
+
+[Creating a Self-Signed SSL Certificate (even without prompt)](https://linuxize.com/post/creating-a-self-signed-ssl-certificate/)
+
 ## Mariadb
 [Docker Library MariaDB Official Image](https://github.com/MariaDB/mariadb-docker/tree/master/main)
 
