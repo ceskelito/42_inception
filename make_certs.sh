@@ -16,19 +16,19 @@ die() { echo "error: $*" >&2; exit 1; }
 source "$ENV_FILE"
 
 # Variable fallbacks and validation
-: "${DOMAIN_NAME:=${INCEPTION_USER}.42.fr}"
-: "${DOMAIN_NAME:?DOMAIN_NAME not defined in $ENV_FILE}"
+: "${NGINX_WP_DOMAIN_NAME:=${INCEPTION_USER}.42.fr}"
+: "${NGINX_WP_DOMAIN_NAME:?NGINX_WP_DOMAIN_NAME not defined in $ENV_FILE}"
 : "${INCEPTION_USER:?INCEPTION_USER not defined in $ENV_FILE}"
 
-[[ "$DOMAIN_NAME" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] \
-    || die "invalid DOMAIN_NAME: '$DOMAIN_NAME'"
+[[ "$NGINX_WP_DOMAIN_NAME" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] \
+    || die "invalid NGINX_WP_DOMAIN_NAME: '$NGINX_WP_DOMAIN_NAME'"
 
 CERT_USER="${INCEPTION_USER}"
 CERT_USER="${CERT_USER//[^A-Za-z0-9._-]/_}"   # no characters that break -subj
 
 make_certs()
 {
-    local domain="$DOMAIN_NAME"
+    local domain="$NGINX_WP_DOMAIN_NAME"
     local key="${CERTS_DIR}/tls_key"
     local crt="${CERTS_DIR}/tls_crt"
 
