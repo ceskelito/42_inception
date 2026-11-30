@@ -8,7 +8,7 @@ x-wp_db_environment: &wordpress_env
   WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:-wp_db}
   WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-wp_user}
   WORDPRESS_DB_HOST: &db_container_name ${WORDPRESS_DB_HOST:-mariadb}
-  WORDPRESS_DB_PORT: '3306'
+  WORDPRESS_DB_PORT: '3306' # Do not change this value
   WORDPRESS_DB_PASS_FILE: &wordpress_pass_file '/run/secrets/wp_db_password'
 
 x-wp_db_secrets: &wordpress_secrets
@@ -60,7 +60,7 @@ services:
     networks:
       - inception
     healthcheck:
-      test: mariadb -h localhost -u"$$WORDPRESS_DB_USER" "$$WORDPRESS_DB_NAME" -p"$$(cat $$WORDPRESS_DB_PASS_FILE)" -N -B -e "SELECT 1" &>/dev/null
+      test: mariadb -h localhost -u"$$WORDPRESS_DB_USER" "$$WORDPRESS_DB_NAME" -p"$$(cat $$WORDPRESS_DB_PASS_FILE)" -N -B -e "SELECT 1" >/dev/null 2>&1
       interval: 5s
       timeout: 3s
       retries: 10
@@ -77,7 +77,7 @@ services:
     secrets: *wordpress_secrets
     networks:
       - inception
-    ports:
+    expose: 
       - "9000"
     depends_on:
       mariadb:
