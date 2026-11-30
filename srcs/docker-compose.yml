@@ -1,6 +1,29 @@
 ---
 name: inception
 ---
+
+### Templates for WordPress database environment variables and secrets
+
+x-wp_db_environment: &wordpress_env 
+  WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:-wp_db}
+  WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-wp_user}
+  WORDPRESS_DB_HOST: &db_container_name ${WORDPRESS_DB_HOST:-mariadb}
+  WORDPRESS_DB_PORT: '3306'
+  WORDPRESS_DB_PASS_FILE: &wordpress_pass_file '/run/secrets/wp_db_password'
+
+x-wp_db_secrets: &wordpress_secrets
+  - source: wp_db_password
+    target: *wordpress_pass_file
+
+### Templates for inception data volume
+x-volume: &inception_data
+  driver: local
+  driver_opts:
+    type: none
+    o: bind
+
+### End of templates
+
 services:
 
   nginx:
@@ -8,17 +31,16 @@ services:
     build:
       context: ./requirements/nginx/
     environment:
-      INCEPTION_USER: ${INCEPTION_USER}
-      DOMAIN_NAME: ${DOMAIN_NAME:-${INCEPTION_USER}.42.fr}
-      NGINX_TLS_CRT_FILE: ${NGINX_TLS_CRT_FILE:-/run/secrets/${INCEPTION_USER}.42.fr.crt}
-      NGINX_TLS_KEY_FILE: ${NGINX_TLS_KEY_FILE:-/run/secrets/${INCEPTION_USER}.42.fr.key}
+      NGINX_WP_DOMAIN_NAME: ${NGINX_WP_DOMAIN_NAME:?NGINX_WP_DOMAIN_NAME_NOT_SET}
+      NGINX_WP_TLS_CRT_FILE: &tls_crt_file '/run/secrets/${NGINX_WP_DOMAIN_NAME}.crt'
+      NGINX_WP_TLS_KEY_FILE: &tls_key_file '/run/secrets/${NGINX_WP_DOMAIN_NAME}.key'
     volumes:
       - wp-websites:/var/www/html/wordpress/:ro
     secrets:
       - source: tls_cert
-        target: ${NGINX_TLS_CRT_FILE}
+        target: *tls_crt_file
       - source: tls_key
-        target: ${NGINX_TLS_KEY_FILE}
+        target: *tls_key_file
     ports:
       - "4343:443"
     networks:
@@ -28,20 +50,13 @@ services:
     restart: always
 
   mariadb:
-    container_name: mariadb
+    container_name: *db_container_name
     build:
       context: ./requirements/mariadb/
-    environment:
-      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:-wp_db}
-      WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-wp_user}
-      WORDPRESS_DB_HOST: ${WORDPRESS_DB_HOST:-mariadb}
-      WORDPRESS_DB_PORT: ${WORDPRESS_DB_PORT:-3306}
-      WORDPRESS_DB_PASS_FILE: ${WORDPRESS_DB_PASS_FILE:-/run/secrets/wp_db_password}
+    environment: *wordpress_env
     volumes:
       - wp-database:/var/lib/mysql
-    secrets:
-      - source: wp_db_password
-        target: ${WORDPRESS_DB_PASS_FILE}
+    secrets: *wordpress_secrets
     networks:
       - inception
     healthcheck:
@@ -56,17 +71,10 @@ services:
     container_name: wordpress
     build:
       context: ./requirements/wordpress/
-    environment:
-      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:-wp_db}
-      WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-wp_user}
-      WORDPRESS_DB_HOST: ${WORDPRESS_DB_HOST:-mariadb}
-      WORDPRESS_DB_PORT: ${WORDPRESS_DB_PORT:-3306}
-      WORDPRESS_DB_PASS_FILE: ${WORDPRESS_DB_PASS_FILE:-/run/secrets/wp_db_password}
+    environment: *wordpress_env
     volumes:
       - wp-websites:/var/www/html/wordpress/
-    secrets:
-      - source: wp_db_password
-        target: ${WORDPRESS_DB_PASS_FILE}
+    secrets: *wordpress_secrets
     networks:
       - inception
     ports:
@@ -81,23 +89,20 @@ networks:
   inception:
 
 volumes:
-  wp-database:
-    driver: local
+  wp-database: 
+    <<: *inception_data
     driver_opts:
-      type: none
-      o: bind
-      device: ${INCEPTION_DATA_HOME:-/home/${INCEPTION_USER}/data}/wp-database
+      device: ${INCEPTION_DATA_HOME:?DATA_HOME_NOT_SET}/wp-database
+      
   wp-websites:
-    driver: local
+    <<: *inception_data
     driver_opts:
-      type: none
-      o: bind
-      device: ${INCEPTION_DATA_HOME:-/home/${INCEPTION_USER}/data}/wp-websites
+      device: ${INCEPTION_DATA_HOME:?DATA_HOME_NOT_SET}/wp-websites
 
 secrets:
   tls_cert:
-    file: ${INCEPTION_SECRETS_HOME:-../secrets}/tls_crt
+    file: ../secrets/tls_crt
   tls_key:
-    file: ${INCEPTION_SECRETS_HOME:-../secrets}/tls_key
+    file: ../secrets/tls_key
   wp_db_password:
-    file: ${INCEPTION_SECRETS_HOME:-../secrets}/wp_db_password
+    file: ../secrets/wp_db_password
