@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 set -eu
 
-: "${WP_DB_PASS_FILE:=/run/secrets/wp_db_password}"
-if [ -r "$WP_DB_PASS_FILE" ]; then
-    WP_DB_PASS="$(< "$WP_DB_PASS_FILE")"
+: "${WORDPRESS_DB_PASS_FILE:=/run/secrets/wp_db_password}"
+if [ -r "$WORDPRESS_DB_PASS_FILE" ]; then
+    WORDPRESS_DB_PASS="$(< "$WORDPRESS_DB_PASS_FILE")"
 fi
-: "${WP_DB_PASS:?missing password}"
-: "${WP_DB_USER:?missing user}"
-: "${WP_DB_NAME:?missing database}"
+: "${WORDPRESS_DB_PASS:?missing password}"
+: "${WORDPRESS_DB_USER:?missing user}"
+: "${WORDPRESS_DB_NAME:?missing database}"
 
-HOST=${WP_DB_HOST:-mariadb}
-PORT=${WP_DB_PORT:-3306}
+HOST=${WORDPRESS_DB_HOST:-mariadb}
+PORT=${WORDPRESS_DB_PORT:-3306}
 TIMEOUT=${TIMEOUT:-15}
 
 start_ts=$(date +%s)

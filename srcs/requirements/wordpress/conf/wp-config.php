@@ -37,22 +37,22 @@ if (!function_exists('getenv_docker')) {
 
 // ** Database settings - You can get this info from your web host ** //
 /** The name of the database for WordPress */
-define( 'DB_NAME', getenv_docker('WP_DB_NAME', 'database_name_here') );
+define( 'DB_NAME', getenv_docker('WORDPRESS_DB_NAME', 'database_name_here') );
 
 /** Database username */
-define( 'DB_USER', getenv_docker('WP_DB_USER', 'username_here') );
+define( 'DB_USER', getenv_docker('WORDPRESS_DB_USER', 'username_here') );
 
 /** Database password */
-define( 'DB_PASSWORD', getenv_docker('WP_DB_PASS', 'password_here') );
+define( 'DB_PASSWORD', getenv_docker('WORDPRESS_DB_PASS', 'password_here') );
 
 /** Database hostname */
-define( 'DB_HOST', getenv_docker('WP_DB_HOST', 'localhost') );
+define( 'DB_HOST', getenv_docker('WORDPRESS_DB_HOST', 'localhost') );
 
 /** Database charset to use in creating database tables. */
-define( 'DB_CHARSET', getenv_docker('WP_DB_CHARSET', 'utf8mb4') );
+define( 'DB_CHARSET', getenv_docker('WORDPRESS_DB_CHARSET', 'utf8mb4') );
 
 /** The database collate type. Don't change this if in doubt. */
-define( 'DB_COLLATE', getenv_docker('WP_DB_COLLATE', '') );
+define( 'DB_COLLATE', getenv_docker('WORDPRESS_DB_COLLATE', '') );
 
 /**#@+
  * Authentication unique keys and salts.
@@ -65,14 +65,14 @@ define( 'DB_COLLATE', getenv_docker('WP_DB_COLLATE', '') );
  *
  * @since 2.6.0
  */
-define( 'AUTH_KEY',         getenv_docker('WP_AUTH_KEY', 'put your unique phrase here') );
-define( 'SECURE_AUTH_KEY',  getenv_docker('WP_SECURE_AUTH_KEY', 'put your unique phrase here') );
-define( 'LOGGED_IN_KEY',    getenv_docker('WP_LOGGED_IN_KEY', 'put your unique phrase here') );
-define( 'NONCE_KEY',        getenv_docker('WP_NONCE_KEY', 'put your unique phrase here') );
-define( 'AUTH_SALT',        getenv_docker('WP_AUTH_SALT', 'put your unique phrase here') );
-define( 'SECURE_AUTH_SALT', getenv_docker('WP_SECURE_AUTH_SALT', 'put your unique phrase here') );
-define( 'LOGGED_IN_SALT',   getenv_docker('WP_LOGGED_IN_SALT', 'put your unique phrase here') );
-define( 'NONCE_SALT',       getenv_docker('WP_NONCE_SALT', 'put your unique phrase here') );
+define( 'AUTH_KEY',         getenv_docker('WORDPRESS_AUTH_KEY', 'put your unique phrase here') );
+define( 'SECURE_AUTH_KEY',  getenv_docker('WORDPRESS_SECURE_AUTH_KEY', 'put your unique phrase here') );
+define( 'LOGGED_IN_KEY',    getenv_docker('WORDPRESS_LOGGED_IN_KEY', 'put your unique phrase here') );
+define( 'NONCE_KEY',        getenv_docker('WORDPRESS_NONCE_KEY', 'put your unique phrase here') );
+define( 'AUTH_SALT',        getenv_docker('WORDPRESS_AUTH_SALT', 'put your unique phrase here') );
+define( 'SECURE_AUTH_SALT', getenv_docker('WORDPRESS_SECURE_AUTH_SALT', 'put your unique phrase here') );
+define( 'LOGGED_IN_SALT',   getenv_docker('WORDPRESS_LOGGED_IN_SALT', 'put your unique phrase here') );
+define( 'NONCE_SALT',       getenv_docker('WORDPRESS_NONCE_SALT', 'put your unique phrase here') );
 
 /**#@-*/
 
@@ -88,13 +88,13 @@ define( 'NONCE_SALT',       getenv_docker('WP_NONCE_SALT', 'put your unique phra
  *
  * @link https://developer.wordpress.org/advanced-administration/wordpress/wp-config/#table-prefix
  */
-$table_prefix = getenv_docker('WP_TABLE_PREFIX', 'wp_');
+$table_prefix = getenv_docker('WORDPRESS_TABLE_PREFIX', 'wp_');
 
 /**
  * For developers: WordPress debugging mode.
  *
  * Change this to true to enable the display of notices during development.
- * It is strongly recommended that plugin and theme developers use WP_DEBUG
+ * It is strongly recommended that plugin and theme developers use WORDPRESS_DEBUG
  * in their development environments.
  *
  * For information on other constants that can be used for debugging,
@@ -102,7 +102,7 @@ $table_prefix = getenv_docker('WP_TABLE_PREFIX', 'wp_');
  *
  * @link https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/
  */
-define( 'WP_DEBUG', !!getenv_docker('WP_DEBUG', false ) );
+define( 'WORDPRESS_DEBUG', !!getenv_docker('WORDPRESS_DEBUG', false ) );
 
 /* Add any custom values between this line and the "stop editing" line. */
 

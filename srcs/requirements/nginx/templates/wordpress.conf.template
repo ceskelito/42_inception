@@ -14,7 +14,7 @@ server {
 		listen 443 ssl default_server;
 		listen [::]:443 ssl default_server;
 
-		server_name ${HOST_DOMAIN} www.${HOST_DOMAIN};
+		server_name ${DOMAIN_NAME} www.${DOMAIN_NAME};
 
 		ssl_certificate			${NGINX_TLS_CRT_FILE};
 		ssl_certificate_key	${NGINX_TLS_KEY_FILE};

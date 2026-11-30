@@ -2,12 +2,12 @@
 
 set -eu
 
-: "${WP_DB_PASS_FILE:=/run/secrets/wp_db_password}"
-[ -r "$WP_DB_PASS_FILE" ] && WP_DB_PASSWORD="$(< "$WP_DB_PASS_FILE")"
+: "${WORDPRESS_DB_PASS_FILE:=/run/secrets/wp_db_password}"
+[ -r "$WORDPRESS_DB_PASS_FILE" ] && WORDPRESS_DB_PASSWORD="$(< "$WORDPRESS_DB_PASS_FILE")"
 
-: "${WP_DB_PASSWORD:?missing password}"
-: "${WP_DB_USER:?missing user}"
-: "${WP_DB_NAME:?missing database}"
+: "${WORDPRESS_DB_PASSWORD:?missing password}"
+: "${WORDPRESS_DB_USER:?missing user}"
+: "${WORDPRESS_DB_NAME:?missing database}"
 
 : "${DATADIR:=/var/lib/mysql}"
 
@@ -41,9 +41,9 @@ if [ ! -d $DATADIR/mysql ]; then
 
 # Create Wordpress Database
 	mariadb <<-EOSQL
-		CREATE DATABASE IF NOT EXISTS \`${WP_DB_NAME}\`;
-		CREATE USER IF NOT EXISTS '${WP_DB_USER}'@'%' IDENTIFIED BY '${WP_DB_PASSWORD}';
-		GRANT ALL ON \`${WP_DB_NAME}\`.* TO '${WP_DB_USER}'@'%';
+		CREATE DATABASE IF NOT EXISTS \`${WORDPRESS_DB_NAME}\`;
+		CREATE USER IF NOT EXISTS '${WORDPRESS_DB_USER}'@'%' IDENTIFIED BY '${WORDPRESS_DB_PASSWORD}';
+		GRANT ALL ON \`${WORDPRESS_DB_NAME}\`.* TO '${WORDPRESS_DB_USER}'@'%';
 		FLUSH PRIVILEGES;
 	EOSQL
 
@@ -52,6 +52,6 @@ if [ ! -d $DATADIR/mysql ]; then
 		wait "$pid"
 fi
 
-unset WP_DB_PASSWORD
+unset WORDPRESS_DB_PASSWORD
 
 exec $@

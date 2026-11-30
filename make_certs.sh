@@ -16,18 +16,19 @@ die() { echo "error: $*" >&2; exit 1; }
 source "$ENV_FILE"
 
 # Variable fallbacks and validation
-: "${HOST_DOMAIN:?HOST_DOMAIN not defined in $ENV_FILE}"
-: "${INC_USER:?INC_USER not defined in $ENV_FILE}"
+: "${DOMAIN_NAME:=${INCEPTION_USER}.42.fr}"
+: "${DOMAIN_NAME:?DOMAIN_NAME not defined in $ENV_FILE}"
+: "${INCEPTION_USER:?INCEPTION_USER not defined in $ENV_FILE}"
 
-[[ "$HOST_DOMAIN" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] \
-    || die "invalid HOST_DOMAIN: '$HOST_DOMAIN'"
+[[ "$DOMAIN_NAME" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] \
+    || die "invalid DOMAIN_NAME: '$DOMAIN_NAME'"
 
-CERT_USER="${INC_USER}"
+CERT_USER="${INCEPTION_USER}"
 CERT_USER="${CERT_USER//[^A-Za-z0-9._-]/_}"   # no characters that break -subj
 
 make_certs()
 {
-    local domain="$HOST_DOMAIN"
+    local domain="$DOMAIN_NAME"
     local key="${CERTS_DIR}/tls_key"
     local crt="${CERTS_DIR}/tls_crt"
 
