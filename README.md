@@ -2,103 +2,64 @@
 
 # Description
 
-Wordpress con MariaDB e nginx, riproducibile e containerizzato.
+Wordpress with MariaDB and nignx, reproducile, containerized.
 
-Questo progetto esplora il mondo di Docker impostando un webserver nginx che ospita Wordpress, i quali dati vengono salvati su MariaDB.
+This is the first docker-related project of the 42 school, it aims to explore the containers world building up a fully functional Wordpress istance, using nginx as a web server and MariaDB as backend.
 
-Ogni servizio possiede una immagine distinta e gira in un container separato, comunicando con gli altri tramite una rete Docker. Il deploy è coordinato tramite Docker Compose.
+The learning aims of the project are:
+  - Write production level docker images
+  - Write production level docker entrypoints
+  - Coordinate the deploy with Docker Compose
+  - Properly manage data persistence
+  - Properly manage sensitive information with environment variables and secrets
+  - Docker networking
 
-Per la costruzione delle immagini si parte sempre da debian bookworm, e si installano solo le dipendenze necessarie.
+The following collateral knowledge is also acquired:
+  - Configuring nginx, mariadb and wordpress from scratch
+  - Write production level, strong and fail proofed bash script in strict-mode
 
-L'obiettivo didattico del progetto è imparare a creare immagini docker da zero, e coordinarne il deploy tramite Docker Compose, impostando inoltre la persistenza dei dati dove necessario.
+### Stack managing overview
 
-L'obiettivo pratico del progetto è impostare in ambiente docker un server web funzionante che ospita Wordpress, creando un ambiente riproducibile e isolato dal sistema host, che non dipenda da immagini esterne (oltre debian)
+Every service of the stack has its own image and runs in a separated container, and communicate with the other on a docker network.
 
-altre cose che si imparano (da redigere):
-- Gestion variabili ambientali e secrets
-- Configurazione nginx e mariadb e wordpress
-- Scripting in bash avanzato (strict-mode), anche dentro Dockerfile
-    - Come scrivere un buon Dockerfile
-    - Come impostare un Compose File
-    - Come scrivere un entrypoint a prova di errore
+The services deploy is coordinated with Docker Compose.
 
-# Instruction
+Every image starts from scratch, with debian bookworm base image, installing only the necessary packages.
 
-## Dipendenze:
+### Secrets and variables overview
+
+In this projects, the environment variables are used only to set up some configurable behavior, like che data home on the host machine for persistemt data and the domain for nginx.
+
+Sensitive information, like tls certificates and database passwords, are properly managed as secrets.
+
+You can find more detailed informations in `USER_DOC.md` and `DEV_DOC.md`
+
+# Instructions
+
+### Dependencies:
 - `Docker v. 29+`
 - `Make v. 4+`
 - `Docker BuildKit`
 
-## Per installare il progetto:
+### Clone the project, set up environment and start the services:
 ```bash
-git clone git@github.com:ceskelito/42_inception
-```
+git clone git@github.com:ceskelito/42_inception inception
+cd inception
 
-## Persistenza dei dati
-I database relativi a wordpress e i file di configurazione dei siti di wordpress sono dati persistenti, resi tali dal sistema di Named Volumes di docker.
+# Minimal environment config
+cp srcs/env.example srcs/.env
+sed -i "s/yourlogin/$USER/" srcs/.env
 
-Questi dati possono essere acceduti dal sistema host, e risiedono nel path indicato dalla variabile ambientale `INC_DATA`, di default impostata come $HOME/data/
-
-Tutto il resto dei dati, come normale negli ambienti effimeri prodotti dai container docker, sono volatili e pertanto vengono persi ad ogni interruzione dei servizi.
-
-## Preparazione dell'ambiente
-
-### Variabili d'ambiente
-
-È presente il file srcs/env.example da copiare come srcs/.env per impostare valori personalizzati alle variabili di ambiente.
-
-### Secrets
-
-Le informazioni più sensibili del progetto, come password dei database o certificati tls, non vengono salvate nelle variabili ambientali, ma sfruttano la dinamica dei docker secrets.
-
-Per impostare ognuno di questi valori bisogna creare un apposito file nella cartella secrets.
-
-Lascio una spiegazione qua sotto, ma è possibile anche copiare la cartella secrets.example/ come secrets/, e modificare il contenuto dei file.
-
-#### Password database di wordpress
-
-Creare il file `wp_db_password` e inserire al suo interno una password forte.
-esempio:
-```bash
+# Setting up secrets (db password and tls certs)
+mkdir -p secrets
 openssl rand -base64 32 > secrets/wp_db_password
+./make_certs.sh
+
+# Start the project
+make up
 ```
 
-#### Certificati server web nginx
-
-Il `makefile` genererà automaticamente il certificato TLS autofirmato e lo inserirà nella giusta directory.
-
-Se si desidera utilizzare un certificato preesistente, inserire il file .crt e .key nella cartella secrets/ alla root del progetto rispettivamente come secrets/tls_crt e secrets/tls_key.
-
-## Usare il Makefile per avviare e interrompere il progetto:
-
-avvia il progetto:
-`make up`
-
-interrompi il servizio:
-`make down`
-
-interrompi il servizio ed elimina i dati:
-`make fclean`
-
-Lista completa dei comandi del makefile
-
-```bash
-all        Same as up (default target)
-up         Build and start containers, after creating data dirs and certs
-down       Stop and remove containers
-start      Start existing containers
-stop       Stop running containers
-logs       Follow container logs
-ps         Show container status
-restart    Restart all containers
-clean      Same as down
-fclean     Stop and remove containers, volumes and images
-re         fclean + all (full rebuild)
-data_dirs  Create host directories for persistent data
-certs      Generate TLS certificates
-help       Show this help message
-```
-
+More detailed instructions can be found in `USER_DOC.md` and `DEV_DOC.md`
 
 # Project Description
 
