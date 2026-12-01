@@ -22,7 +22,7 @@ x-wp_db_secrets: &wordpress_secrets
 ### Templates for inception data volume
 x-volume: &inception_data
   driver: local
-  driver_opts:
+  driver_opts: &inception_data_opts
     type: none
     o: bind
 
@@ -96,11 +96,13 @@ volumes:
   wp-database: 
     <<: *inception_data
     driver_opts:
+      <<: *inception_data_opts
       device: ${INCEPTION_DATA_HOME:?DATA_HOME_NOT_SET}/wp-database
       
   wp-websites:
     <<: *inception_data
     driver_opts:
+      <<: *inception_data_opts
       device: ${INCEPTION_DATA_HOME:?DATA_HOME_NOT_SET}/wp-websites
 
 secrets:
