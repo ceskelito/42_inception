@@ -4,12 +4,16 @@ name: inception
 
 ### Templates for WordPress database environment variables and secrets
 
-x-wp_db_environment: &wordpress_env 
+x-db_container_name: &db_container_name ${WORDPRESS_DB_HOST:-mariadb}
+
+x-wordpress_pass_file: &wordpress_pass_file '/run/secrets/wp_db_password'
+
+x-wp_db_environment: &wordpress_env
   WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:-wp_db}
   WORDPRESS_DB_USER: ${WORDPRESS_DB_USER:-wp_user}
-  WORDPRESS_DB_HOST: &db_container_name ${WORDPRESS_DB_HOST:-mariadb}
+  WORDPRESS_DB_HOST: *db_container_name
   WORDPRESS_DB_PORT: '3306' # Do not change this value
-  WORDPRESS_DB_PASS_FILE: &wordpress_pass_file '/run/secrets/wp_db_password'
+  WORDPRESS_DB_PASS_FILE: *wordpress_pass_file
 
 x-wp_db_secrets: &wordpress_secrets
   - source: wp_db_password
