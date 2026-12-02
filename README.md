@@ -75,65 +75,72 @@ sono solo appunti per ora
 
 ### Dipendenza dei servizi (?)
 
-## Docker, perchè non è una VM
-Una macchina virtuale emula l'intero sistema operativo, oltre che tutti i componenti fisici della macchina emulata. Questo porta a un grande dispendio di risorse, sia computazionali, che di memoria e archiviazione.
+## Virtual Machine vs Docker
 
-Al contrario un container, come quelli prodotti e gestiti da Docker, non emulano l'hardware ma si appoggiano a quello della macchina host, e quindi ne condividono anche il kernel.
+Virtual Machines provide virtualization of an entire machine. A virtual machine emulates the hardware components of a physical machine, such as the CPU, memory, network interface card, USB controllers, and sound cards. You can run a guest operating system and multiple applications in the virtual environment.
 
-In questa maniera il consumo di risorse è ridotto al minimo, perchè il container virtualizza solo le componenti OS necessarie al suo funzionamento, non ostante si riesca comunque a ottenere un isolamento dal filesystem ospitante.
+This leads to a large expenditure of resources, both computational and memory and storage related.
 
-La natura dei container, però, è effimera.
+Virtual machines are majorly used as virtual servers.
 
-Allora devo rifare tutto d'accapo ogni volta? No! Parti da una immagine!
+On the other side, Docker Containers doesn't provide hardware virtualization: they only virtualize the operating system, and uses the underlying host operating system kernel resources directly. In this way the resource consumption is reduced to the minimum, since the container emulates only the necessary OS components.
 
-Una *immagine* consiste in una rappresentazione *immutabile* dello stato iniziale di un *container* che parta da quella immagine, un po' come un programma compilato.
-Quindi nell'immagine saranno presenti tutti i pacchetti e le istruzioni necessari(e) al corretto funzionamento del container da avviare.
+Anyway Docker Containers also have their own file system, dependency structure, processes, and network capabilities, etc. all isolated from the host system.
+The Docker application has everything it requires inside the container and can run anywhere.
 
-Le modifiche che effettuiamo all'interno del container, invece, vivono solo durante l'esecuzione del container stesso. Per questo i container sono definiti *effimeri*.
+Docker container technology is widely used to run application or services inside a prehexistent server.
 
-Per garantire la persistenza dei dati Docker dispone del meccanismo dei Named Volumes e dei Bind Volumes, che esporrò in seguito.
+-- La natura dei container, però, è effimera.
+-- 
+-- Allora devo rifare tutto d'accapo ogni volta? No! Parti da una immagine!
+-- 
+-- Una *immagine* consiste in una rappresentazione *immutabile* dello stato iniziale di un *container* che parta da quella immagine, un po' come un programma compilato.
+-- Quindi nell'immagine saranno presenti tutti i pacchetti e le istruzioni necessari(e) al corretto funzionamento del container da avviare.
+-- 
+-- Le modifiche che effettuiamo all'interno del container, invece, vivono solo durante l'esecuzione del container stesso. Per questo i container sono definiti *effimeri*.
+-- 
+-- Per garantire la persistenza dei dati Docker dispone del meccanismo dei Named Volumes e dei Bind Volumes, che esporrò in seguito.
 
-## Secrets o variabili ambientali?
-All'avvio di uno o più container Docker si potrebbe desiderare di passare dati dall'esterno, per sovrascrivere i valori di default.
+## Secrets vs Environment Variables
 
-I due principali modi per farlo sono: **Variabili Ambientali** e **Docker Secrets**
+Environment variables and secrets are both used to store sensitive information in a secure manner. However, environment variables are typically used to store configuration settings that are not considered highly sensitive, such as API keys or database connection strings, while secrets are used to store highly sensitive information, such as passwords or encryption keys.
 
-Le variabili d'ambiente sono idonee per la maggior parte delle situazioni, si passano come singole variabili o come file contenente più variabili all'avvio del container da cli o nel compose file.
-
-Diventano a tutti gli effetti variabili ambientali all'interno della shell del container, e di conseguenza possono esserne letti i valori dal suo ambiente, questo può essere problematico nel caso di valori sensibili come password di database o dati personali.
-
-```bash
-docker compose run -e DEBUG=1 web python console.py
-```
-
-oppure
-
-```bash
-docker compose run --env-file .env web python console.py
-```
-
-Per ovviare a queste limitazioni Docker dispone del meccanismo dei *secrets*.
-
-Invece di passare il valore come variabile ambientale, docker monta un file testuale in Read Only percorso /run/secrets/, il quale contiene il dato da passare.
-
-Usando un compose file esiste la sezione `secrets`:
-
+#### Environment variables
 ```yaml
 services:
   myapp:
     image: myapp:latest
-    secrets:
-      - my_secret
+    environment:
+      DB_NAME: my_db
+      DB_USER: my_db_user
+      DB_HOST: ${DB_HOST} # Interpolated from .env file
 secrets:
   my_secret:
     file: ./my_secret.txt
 ```
 
-Se invece si vuole lanciare il container da CLI, basterà fare un bind mount:
+**Environment variables** are variables that are part of the environment in which a process runs (the container in this case), so they are typically visible and can be easily accessed to anyone who has access to the system where the application is running, making them not suitable for storing sensitive information.
+Environment variables are instead typically used to store configuration settings that are not considered highly sensitive, such as API keys or database connection strings.
 
-```bash
-docker run -v ./my_secret.txt:/run/secrets/my_secret:ro myapp
+#### Docker secrets
+```yaml
+services:
+  myapp:
+    image: myapp:latest
+    secrets:
+      - my_secret # This will be mounted in /run/secrets/my_secret
+secrets:
+  my_secret:
+    file: ./my_secret.txt
 ```
+On the other hand, **secrets** are sensitive pieces of information that should not be exposed in configuration files or passed as arguments. They are usually managed separately from the code and require additional security measures to protect them.
+
+#### Docker context
+In the docker context, ***secrets** are mounted as files* that only specific services can access, while **environment variables** can be visible to all processes in a container and may end up in logs. This reduces the risk of accidental exposure of sensitive information.
+
+## Docker Network vs Host Network
+
+> Container networking refers to the ability for containers to connect to and communicate with each other, and with non-Docker network services.
 
 ## Cos'è una Docker Network
 Una Docker Network è una rete virtuale, locale al sistema host, gestita da Docker, usata per mettere in comunicazione due o più container Docker tramite i protocolli tcp/ip.
@@ -201,6 +208,10 @@ Le differenze risiedono nel modo in cui nascono e vengono gestiti i dati, e spes
 [Bash /dev/tcp script to wait a container](https://github.com/taiidani/docker-wait-for-it)
 
 [Bash Network Programming: TCP Connections with /dev/tcp](https://www.commandinline.com/bash-network-programming-dev-tcp-connections/)
+
+## Docs references
+[Difference between docker and vm](https://aws.amazon.com/compare/the-difference-between-docker-vm/)
+[Environment variables vs secrets](https://thisvsthat.io/environment-variables-vs-secrets)
 
 ## non-linkable resources
 Of course, I also used ChatBots (specifically Claude and Mistral) during the study and code writing, mainly to quickly find study resources, explain script snippets found online, help me with some technical choices, and propose quick solutions to use as references for searching for targeted study material.
