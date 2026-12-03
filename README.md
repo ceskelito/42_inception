@@ -103,9 +103,10 @@ Docker container technology is widely used to run application or services inside
 
 ## Secrets vs Environment Variables
 
-Environment variables and secrets are both used to store sensitive information in a secure manner. However, environment variables are typically used to store configuration settings that are not considered highly sensitive, such as API keys or database connection strings, while secrets are used to store highly sensitive information, such as passwords or encryption keys.
+Environment variables and secrets are both used to store sensitive information in a secure manner. However, they have key differences regarding security and privacy, which makes the two mechanisms suitable for different roles in the construction of an application's architecture.
 
 #### Environment variables
+*compose file example*
 ```yaml
 services:
   myapp:
@@ -123,6 +124,7 @@ secrets:
 Environment variables are instead typically used to store configuration settings that are not considered highly sensitive, such as API keys or database connection strings.
 
 #### Docker secrets
+*compose file example*
 ```yaml
 services:
   myapp:
@@ -133,17 +135,33 @@ secrets:
   my_secret:
     file: ./my_secret.txt
 ```
-On the other hand, **secrets** are sensitive pieces of information that should not be exposed in configuration files or passed as arguments. They are usually managed separately from the code and require additional security measures to protect them.
+On the other hand, **secrets** are sensitive pieces of information that should not be exposed in configuration files or passed as arguments, such as passwords or encryption keys. They are usually managed separately from the code and require additional security measures to protect them.
 
 #### Docker context
-In the docker context, ***secrets** are mounted as files* that only specific services can access, while **environment variables** can be visible to all processes in a container and may end up in logs. This reduces the risk of accidental exposure of sensitive information.
+In the docker context, ***secrets** are mounted as files* that only specific services can access, while ***environment variables** can be visible to all processes in a container and may end up in logs*. This reduces the risk of accidental exposure of sensitive information.
 
 ## Docker Network vs Host Network
 
-> Container networking refers to the ability for containers to connect to and communicate with each other, and with non-Docker network services.
 
-## Cos'è una Docker Network
-Una Docker Network è una rete virtuale, locale al sistema host, gestita da Docker, usata per mettere in comunicazione due o più container Docker tramite i protocolli tcp/ip.
+> Container networking refers to the ability for containers to connect to and communicate with each other, and with non-Docker network services.  
+> — [Docker Networking overview](https://docs.docker.com/engine/network/)
+
+A container has no information about what kind of network it's attached to, or whether its network peers are also Docker containers. A container only sees a network interface with an IP address, a gateway, a routing table, DNS services, and other networking details.
+
+However, running a container, we can decide how to set the networking model using the `driver` attribute in the `network` section of our cmopose file.
+
+### Docker network
+
+Docker Network is a built-in networking feature in Docker that allows containers to communicate with each other and with external networks. When you create a Docker Network, Docker automatically creates a virtual network that is isolated from the host network. This isolation provides security and prevents containers from interfering with each other.
+
+The most common network mode for Docker Networking is the `bridge` mode.  
+In terms of Docker, a bridge network uses a software bridge which lets containers connected to the same bridge network communicate, while providing isolation from containers that aren't connected to that bridge network.  
+Bridge networks are commonly used when your application runs in a container that needs to communicate with other containers on the same host.
+
+### Host network 
+If you use the `host` network mode for a container, that container's network stack isn't isolated from the Docker host (the container shares the host's networking namespace), and the container doesn't get its own IP-address allocated. For instance, if you run a container which binds to port 80 and you use host networking, the container's application is available on port 80 on the host's IP address.
+
+This can provide better performance in some cases, but can also introduce security risks, as containers have direct access to the host network interface. This can potentially expose the host machine to security vulnerabilities if proper precautions are not taken.
 
 ## Docker Volumes vs Bind Mounts
 
