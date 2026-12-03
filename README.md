@@ -229,7 +229,12 @@ Le differenze risiedono nel modo in cui nascono e vengono gestiti i dati, e spes
 
 ## Docs references
 [Difference between docker and vm](https://aws.amazon.com/compare/the-difference-between-docker-vm/)
+
 [Environment variables vs secrets](https://thisvsthat.io/environment-variables-vs-secrets)
+
+[Docker Network Drivers](https://docs.docker.com/engine/network/drivers/)
+
+[Docker Network vs Host Network](https://thisvsthat.io/docker-network-vs-host-network)
 
 ## non-linkable resources
 Of course, I also used ChatBots (specifically Claude and Mistral) during the study and code writing, mainly to quickly find study resources, explain script snippets found online, help me with some technical choices, and propose quick solutions to use as references for searching for targeted study material.
