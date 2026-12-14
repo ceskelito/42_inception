@@ -1,5 +1,41 @@
 *This project has been created as part of the 42 curriculum by rceschel*
 
+  
+<p align="center">
+  <img src="https://img.shields.io/badge/42_Project-Inception-000000?style=for-the-badge&logo=42&logoColor=white" alt="42 Project: Inception">
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+</p>
+
+# Table of Contents
+
+- [Table of Contents](#table-of-contents)
+- [Description](#description)
+    - [Stack managing overview](#stack-managing-overview)
+    - [Secrets and variables overview](#secrets-and-variables-overview)
+- [Instructions](#instructions)
+    - [Dependencies:](#dependencies)
+    - [Clone the project, set up environment and start the services:](#clone-the-project-set-up-environment-and-start-the-services)
+- [Project Description](#project-description)
+  - [Virtual Machine vs Docker](#virtual-machine-vs-docker)
+  - [Secrets vs Environment Variables](#secrets-vs-environment-variables)
+      - [Environment variables](#environment-variables)
+      - [Docker secrets](#docker-secrets)
+      - [Docker context](#docker-context)
+  - [Docker Network vs Host Network](#docker-network-vs-host-network)
+    - [Docker network](#docker-network)
+    - [Host network](#host-network)
+  - [Docker Volumes vs Bind Mounts](#docker-volumes-vs-bind-mounts)
+    - [Docker volumes](#docker-volumes)
+    - [Bind mounts](#bind-mounts)
+- [Resources](#resources)
+  - [General](#general)
+  - [Nginx](#nginx)
+  - [Mariadb](#mariadb)
+  - [Wordpress](#wordpress)
+  - [Docs references](#docs-references)
+  - [non-linkable resources](#non-linkable-resources)
+
 # Description
 
 Wordpress with MariaDB and nignx, reproducile, containerized.

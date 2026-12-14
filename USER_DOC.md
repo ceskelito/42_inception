@@ -1,3 +1,25 @@
+# Table of Contents
+
+- [Understand what services are provided by the stack](#understand-what-services-are-provided-by-the-stack)
+- [Start and stop the project](#start-and-stop-the-project)
+  - [Preparing the project for the first start](#preparing-the-project-for-the-first-start)
+  - [Starting the project with Make](#starting-the-project-with-make)
+  - [Complete Makefile command list](#complete-makefile-command-list)
+- [Access the website and the administration panel](#access-the-website-and-the-administration-panel)
+  - [Configure local domain resolution](#configure-local-domain-resolution)
+  - [Open the website](#open-the-website)
+  - [Open the WordPress administration panel](#open-the-wordpress-administration-panel)
+- [Locate and manage credentials](#locate-and-manage-credentials)
+  - [Credential types](#credential-types)
+  - [Manage credentials before starting the project](#manage-credentials-before-starting-the-project)
+  - [Locate credentials inside running containers](#locate-credentials-inside-running-containers)
+- [Check that the services are running correctly](#check-that-the-services-are-running-correctly)
+  - [Container status](#container-status)
+  - [Container logs](#container-logs)
+  - [HTTP and TLS check](#http-and-tls-check)
+  - [Database check](#database-check)
+  - [Troubleshooting](#troubleshooting)
+
 This document explains, in clear and simple terms, how an end user or administrator can:
 
 - Understand what services are provided by the stack.

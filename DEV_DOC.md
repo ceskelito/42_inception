@@ -1,3 +1,23 @@
+# Table of Contents
+
+- [Set up the environment from scratch](#set-up-the-environment-from-scratch)
+  - [Categorization of environment variables](#categorization-of-environment-variables)
+    - [Mandatory, with no sane defaults](#mandatory-with-no-sane-defaults)
+    - [Internal build constants](#internal-build-constants)
+    - [Configurable parameters](#configurable-parameters)
+  - [Prerequisites](#prerequisites)
+  - [Configuration files](#configuration-files)
+  - [Secrets](#secrets)
+- [Build and launch the project](#build-and-launch-the-project)
+  - [Using Makefile](#using-makefile)
+  - [Using Docker Compose](#using-docker-compose)
+- [Relevant commands to manage containers and volumes](#relevant-commands-to-manage-containers-and-volumes)
+  - [Manage containers](#manage-containers)
+  - [Manage volumes](#manage-volumes)
+- [Persistent project data](#persistent-project-data)
+  - [Identify where it is stored](#identify-where-it-is-stored)
+  - [How the data persists](#how-the-data-persists)
+
 This document describes how a developer can:
 
 - Set up the environment from scratch, including prerequisites, configuration files, and secrets.
