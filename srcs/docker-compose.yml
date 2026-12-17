@@ -73,11 +73,7 @@ services:
           --password="$$(cat "$$WORDPRESS_DB_PASS_FILE")"
           "$$WORDPRESS_DB_NAME"
           --batch --skip-column-names
-          --execute='SELECT 1' >/dev/null
-#test: ["CMD-SHELL", "mariadb-admin ping -h localhost -u \"$$WORDPRESS_DB_USER\" --password=\"$$(cat $$WORDPRESS_DB_PASS_FILE)\""]
-#test: mysqladmin ping -h 127.0.0.1 -u $$MYSQL_USER --password=$$MYSQL_PASSWORD
-#test: ["CMD-SHELL", "mariadb-admin -u$$WORDPRESS_DB_USER -p\"$$(cat $$WORDPRESS_DB_PASS_FILE)\" $$WORDPRESS_DB_NAME -e 'SELECT 1' >/dev/null 2>&1 || exit 1"]
-#test: mariadb-admin -h localhost -u"$$WORDPRESS_DB_USER" "$$WORDPRESS_DB_NAME" -p"$$(cat $$WORDPRESS_DB_PASS_FILE)" -N -B -e "SELECT 1" >/dev/null 2>&1
+          --execute='SELECT 1' >/dev/null 2>&1
       interval: 5s
       timeout: 10s
       retries: 10
