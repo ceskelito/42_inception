@@ -86,9 +86,10 @@ cd inception
 cp srcs/env.example srcs/.env
 sed -i "s/yourlogin/$USER/" srcs/.env
 
-# Setting up secrets (db password and tls certs)
+# Setting up secrets (db/admin passwords and tls certs)
 mkdir -p secrets
 openssl rand -base64 32 > secrets/wp_db_password
+openssl rand -base64 32 > secrets/wp_admin_password
 ./make_certs.sh
 
 # Start the project

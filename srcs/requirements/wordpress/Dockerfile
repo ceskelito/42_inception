@@ -22,15 +22,24 @@ RUN	set -eux; \
 	tar -xzf wordpress.tar.gz	-C /var/www/html; \
 	rm wordpress.tar.gz
 
+# install WP-CLI
+RUN set -eux; \
+	curl -fL 'https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar' \
+		-o /usr/local/bin/wp; \
+	chmod 755 /usr/local/bin/wp
+
 FROM debian:bookworm
 
 # this has to be mantained upstreamed with wordpress and debian versions
 ARG PHP_VERSION="8.2"
 
+WORKDIR /var/www/html/wordpress
+
 # wordpress php-modules
 RUN set -eux ;\
 	apt-get -y update; \
 	apt-get install -y --no-install-recommends \
+		php${PHP_VERSION}-cli \
 		php${PHP_VERSION}-curl \
 		php${PHP_VERSION}-dom \
 		php${PHP_VERSION}-exif \
@@ -63,6 +72,7 @@ RUN set -eux; \
 	} > "$PHP_INI_DIR/conf.d/99-opcache-recommended.ini"
 
 COPY --from=downloader --chown=www-data:www-data /var/www/html/wordpress /var/www/html/wordpress
+COPY --from=downloader --chmod=755 /usr/local/bin/wp /usr/local/bin/wp
 COPY --chmod=440 --chown=www-data:www-data conf/www.conf /etc/php/${PHP_VERSION}/fpm/pool.d/www.conf
 COPY --chown=www-data:www-data conf/wp-config.php /var/www/html/wordpress
 COPY --chmod=550 tools/docker-entrypoint.sh /docker-entrypoint.sh

@@ -50,6 +50,8 @@ Missing values are handled differently depending on their purpose. Compose uses 
 | `INCEPTION_USER` | Certificate generation and `.env`-derived values | `make_certs.sh` exits with `INCEPTION_USER not defined` |
 | `INCEPTION_DATA_HOME` | MariaDB and WordPress bind-mount paths | Compose fails with `DATA_HOME_NOT_SET` |
 | `NGINX_WP_DOMAIN_NAME` | Nginx server name and TLS secret names | Compose fails with `NGINX_WP_DOMAIN_NAME_NOT_SET`; certificate generation also exits |
+| `WP_ADMIN` | Initial WordPress administrator username | Compose fails with `WP_ADMIN_NOT_SET` |
+| `WP_ADMIN_EMAIL` | Initial WordPress administrator email | Compose fails with `WP_ADMIN_EMAIL_NOT_SET` |
 
 **`INCEPTION_USER`** must identify the host user and is used when interpolating default values in `srcs/.env`. It is also included in the generated certificate subject and in the certificate common name.
 
@@ -65,6 +67,7 @@ Internal constants define stable service wiring and container behavior. They are
 |---|---|---|
 | Database port | `3306` | `docker-compose.yml` and WordPress entrypoint fallback |
 | Database secret path | `/run/secrets/wp_db_password` | `docker-compose.yml` and entrypoint scripts |
+| WordPress administrator secret path | `/run/secrets/wp_admin_password` | `docker-compose.yml` and WordPress entrypoint |
 | Nginx HTTPS mapping | `443:443` | `docker-compose.yml` |
 | WordPress FastCGI port | `9000` | `docker-compose.yml` |
 | MariaDB mount destination | `/var/lib/mysql` | `docker-compose.yml` |
@@ -82,6 +85,7 @@ The following parameters are optional. Their definitions may be uncommented and 
 | `WORDPRESS_DB_USER` | `wp_user` | MariaDB and WordPress database user |
 | `WORDPRESS_DB_HOST` | `mariadb` | MariaDB hostname; it also determines the MariaDB container name |
 | `WORDPRESS_DB_PORT` | `3306` | WordPress database connection port |
+| `WP_TITLE` | `Inception WordPress` | Initial WordPress site title |
 
 If an optional variable is not defined, Compose uses its `:-` fallback. The database entrypoint also requires the database name, database user, and password secret to be available before it initializes MariaDB.
 
@@ -141,6 +145,7 @@ All sensitive files are stored locally under `secrets/` and must **not** be comm
 | Secret file | Mounted target | Consumers |
 |---|---|---|
 | `secrets/wp_db_password` | `/run/secrets/wp_db_password` | MariaDB and WordPress |
+| `secrets/wp_admin_password` | `/run/secrets/wp_admin_password` | WordPress initial installation |
 | `secrets/tls_crt` | `/run/secrets/<domain>.crt` | Nginx |
 | `secrets/tls_key` | `/run/secrets/<domain>.key` | Nginx |
 
@@ -149,7 +154,9 @@ A database password can be generated locally with:
 ```bash
 mkdir -p secrets
 openssl rand -base64 32 > secrets/wp_db_password
+openssl rand -base64 32 > secrets/wp_admin_password
 chmod 600 secrets/wp_db_password
+chmod 600 secrets/wp_admin_password
 ```
 
 The TLS files can be generated through the Makefile:

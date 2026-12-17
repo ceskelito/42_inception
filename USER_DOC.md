@@ -75,13 +75,18 @@ Set at least:
 - `INCEPTION_USER` to the host login name.
 - `INCEPTION_DATA_HOME` to an absolute path where persistent data will be stored.
 - `NGINX_WP_DOMAIN_NAME` to the local domain used to access WordPress.
+- `WP_ADMIN` and `WP_ADMIN_EMAIL` to the initial WordPress administrator account.
+
+`WP_TITLE` is optional and defaults to `Inception WordPress`.
 
 Generate the database password:
 
 ```bash
 mkdir -p secrets
 openssl rand -base64 32 > secrets/wp_db_password
+openssl rand -base64 32 > secrets/wp_admin_password
 chmod 600 secrets/wp_db_password
+chmod 600 secrets/wp_admin_password
 ```
 
 Generate the TLS certificate and key:
@@ -220,7 +225,7 @@ After the initial WordPress installation, open:
 https://<NGINX_WP_DOMAIN_NAME>:443/wp-admin
 ```
 
-Log in with the WordPress administrator username and password chosen during the browser-based WordPress setup. These are **not** the MariaDB credentials.
+Log in with the `WP_ADMIN` username from `srcs/.env` and the password stored in `secrets/wp_admin_password`. These are **not** the MariaDB credentials. The account and password are used only during the initial WordPress installation; changing the secret later does not change an already-installed WordPress account password.
 
 # Locate and manage credentials
 
@@ -229,9 +234,10 @@ Log in with the WordPress administrator username and password chosen during the 
 | Credential | Storage location | Used by |
 |---|---|---|
 | Database password | `secrets/wp_db_password` | MariaDB and WordPress |
+| WordPress administrator password | `secrets/wp_admin_password` | WordPress initial installation |
 | Database name | `srcs/.env` or `wp_db` default | MariaDB and WordPress |
 | Database user | `srcs/.env` or `wp_user` default | MariaDB and WordPress |
-| WordPress administrator | Created during WordPress installation | WordPress login |
+| WordPress administrator username and email | `WP_ADMIN` and `WP_ADMIN_EMAIL` in `srcs/.env` | WordPress initial installation |
 | TLS certificate | `secrets/tls_crt` | Nginx |
 | TLS private key | `secrets/tls_key` | Nginx |
 
