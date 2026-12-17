@@ -44,20 +44,20 @@ To list the services actually declared in this project’s Compose file, run:
 docker compose -f srcs/docker-compose.yml config --services
 ```
 
-The containers communicate over the internal Docker network named `inception`. Only Nginx publishes a host port: **HTTPS on port `4343`**.
+The containers communicate over the internal Docker network named `inception`. Only Nginx publishes a host port: **HTTPS on port `443`**.
 
 The database name and database user have defaults of `wp_db` and `wp_user`, unless customized in `srcs/.env`. MariaDB is connected to WordPress through the internal container name `mariadb` on port `3306`.
 
 The default host URL is:
 
 ```text
-https://<NGINX_WP_DOMAIN_NAME>:4343
+https://<NGINX_WP_DOMAIN_NAME>:443
 ```
 
 For example, if `NGINX_WP_DOMAIN_NAME=yourlogin.42.fr`, open:
 
 ```text
-https://yourlogin.42.fr:4343
+https://yourlogin.42.fr:443
 ```
 
 # Start and stop the project
@@ -196,13 +196,13 @@ sudo nano /etc/hosts
 After `make up`, open:
 
 ```text
-https://<NGINX_WP_DOMAIN_NAME>:4343
+https://<NGINX_WP_DOMAIN_NAME>:443
 ```
 
 For example:
 
 ```text
-https://yourlogin.42.fr:4343
+https://yourlogin.42.fr:443
 ```
 
 Because the certificate is self-signed, the browser may show a security warning. This is expected in a local development environment. Accept or add the local certificate to the browser trust store only if you control the local domain and understand the security implications.
@@ -217,7 +217,7 @@ The certificate covers both:
 After the initial WordPress installation, open:
 
 ```text
-https://<NGINX_WP_DOMAIN_NAME>:4343/wp-admin
+https://<NGINX_WP_DOMAIN_NAME>:443/wp-admin
 ```
 
 Log in with the WordPress administrator username and password chosen during the browser-based WordPress setup. These are **not** the MariaDB credentials.
@@ -360,13 +360,13 @@ Stop log following by pressing `Ctrl+C`.
 Test the HTTPS endpoint from the host with certificate verification disabled for the self-signed certificate:
 
 ```bash
-curl -kI "https://<NGINX_WP_DOMAIN_NAME>:4343"
+curl -kI "https://<NGINX_WP_DOMAIN_NAME>:443"
 ```
 
 For example:
 
 ```bash
-curl -kI "https://yourlogin.42.fr:4343"
+curl -kI "https://yourlogin.42.fr:443"
 ```
 
 A successful test normally returns an HTTP status response rather than a connection error.
@@ -410,7 +410,7 @@ make certs
 
 - Verify `NGINX_WP_DOMAIN_NAME` in `srcs/.env`.
 - Verify the matching line exists in `/etc/hosts`.
-- Verify port `4343` is available and not used by another process.
+- Verify port `443` is available and not used by another process.
 - Verify Docker is running.
 
 ### A container is restarting repeatedly

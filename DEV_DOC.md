@@ -65,7 +65,7 @@ Internal constants define stable service wiring and container behavior. They are
 |---|---|---|
 | Database port | `3306` | `docker-compose.yml` and WordPress entrypoint fallback |
 | Database secret path | `/run/secrets/wp_db_password` | `docker-compose.yml` and entrypoint scripts |
-| Nginx HTTPS mapping | `4343:443` | `docker-compose.yml` |
+| Nginx HTTPS mapping | `443:443` | `docker-compose.yml` |
 | WordPress FastCGI port | `9000` | `docker-compose.yml` |
 | MariaDB mount destination | `/var/lib/mysql` | `docker-compose.yml` |
 | WordPress mount destination | `/var/www/html/wordpress/` | `docker-compose.yml` |
@@ -106,7 +106,7 @@ Before the first startup, verify that:
 - The host user can write under `INCEPTION_DATA_HOME`.
 - The Nginx domain resolves locally, if the domain is being tested on the same machine.
 - The Docker daemon is running.
-- Port `4343` is available on the host.
+- Port `443` is available on the host.
 
 For local browser access, an entry such as the following can be added to `/etc/hosts`:
 

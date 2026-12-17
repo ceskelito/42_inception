@@ -67,12 +67,13 @@ services:
       test:
         - CMD-SHELL
         - >-
-          mariadb --no-defaults --protocol=TCP
-          --host=127.0.0.1 --port=3306
+          mariadb --no-defaults
+          --protocol=TCP
+          --host=127.0.0.1
+          --port=3306
           --user="$$WORDPRESS_DB_USER"
           --password="$$(cat "$$WORDPRESS_DB_PASS_FILE")"
-          "$$WORDPRESS_DB_NAME"
-          --batch --skip-column-names
+          --database="$$WORDPRESS_DB_NAME"
           --execute='SELECT 1' >/dev/null 2>&1
       interval: 5s
       timeout: 10s
