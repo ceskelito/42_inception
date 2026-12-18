@@ -68,7 +68,7 @@ check_tls:
 	}
 
 certs: env_file ## Generate TLS certificates (idempotent)
-	@bash ./make_certs.sh
+	@bash srcs/make_certs.sh
 
 help: ## Show this help message
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
