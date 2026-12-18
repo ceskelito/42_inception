@@ -88,10 +88,10 @@ services:
       context: ./requirements/wordpress/
     environment:
       <<: *wordpress_env
-      DOMAIN_NAME: ${NGINX_WP_DOMAIN_NAME:?NGINX_WP_DOMAIN_NAME_NOT_SET}
-      WP_TITLE: ${WP_TITLE:-Inception WordPress}
-      WP_ADMIN: ${WP_ADMIN:?WP_ADMIN_NOT_SET}
-      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL:?WP_ADMIN_EMAIL_NOT_SET}
+      NGINX_WP_DOMAIN_NAME: ${NGINX_WP_DOMAIN_NAME:?NGINX_WP_DOMAIN_NAME_NOT_SET}
+      WORDPRESS_TITLE: ${WORDPRESS_TITLE:-Inception WordPress}
+      WORDPRESS_ADMIN: ${WORDPRESS_ADMIN:?WORDPRESS_ADMIN_NOT_SET}
+      WORDPRESS_ADMIN_EMAIL: ${WORDPRESS_ADMIN_EMAIL:?WORDPRESS_ADMIN_EMAIL_NOT_SET}
       WP_ADMIN_PASS_FILE: *wordpress_admin_pass_file
     volumes:
       - wp-websites:/var/www/html/wordpress/

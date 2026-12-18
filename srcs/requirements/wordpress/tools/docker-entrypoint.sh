@@ -34,17 +34,12 @@ done
 
 if ! wp core is-installed --allow-root > /dev/null 2>&1; then
 	wp core install --allow-root \
-	--url="https://$DOMAIN_NAME" \
-	--title="$WP_TITLE" \
-	--admin_user="$WP_ADMIN" \
+    --url="https://$NGINX_WP_DOMAIN_NAME" \
+    --title="$WORDPRESS_TITLE" \
+    --admin_user="$WORDPRESS_ADMIN" \
 	--admin_password="$ADMIN_PASS" \
-	--admin_email="$WP_ADMIN_EMAIL"
+    --admin_email="$WORDPRESS_ADMIN_EMAIL"
 	echo "Success! Core install completed"
-fi
-
-if ! wp user get "$WP_USER" --allow-root > /dev/null 2>&1; then
-	wp user create --allow-root "$WP_USER" "$WP_USER_EMAIL" --user_pass="$USER_PASS" --role=author
-	echo "Success! User $WP_USER created"
 fi
 
 exec "$@"

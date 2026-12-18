@@ -50,8 +50,8 @@ Missing values are handled differently depending on their purpose. Compose uses 
 | `INCEPTION_USER` | Certificate generation and `.env`-derived values | `make_certs.sh` exits with `INCEPTION_USER not defined` |
 | `INCEPTION_DATA_HOME` | MariaDB and WordPress bind-mount paths | Compose fails with `DATA_HOME_NOT_SET` |
 | `NGINX_WP_DOMAIN_NAME` | Nginx server name and TLS secret names | Compose fails with `NGINX_WP_DOMAIN_NAME_NOT_SET`; certificate generation also exits |
-| `WP_ADMIN` | Initial WordPress administrator username | Compose fails with `WP_ADMIN_NOT_SET` |
-| `WP_ADMIN_EMAIL` | Initial WordPress administrator email | Compose fails with `WP_ADMIN_EMAIL_NOT_SET` |
+| `WORDPRESS_ADMIN` | Initial WordPress administrator username | Compose fails with `WORDPRESS_ADMIN_NOT_SET` |
+| `WORDPRESS_ADMIN_EMAIL` | Initial WordPress administrator email | Compose fails with `WORDPRESS_ADMIN_EMAIL_NOT_SET` |
 
 **`INCEPTION_USER`** must identify the host user and is used when interpolating default values in `srcs/.env`. It is also included in the generated certificate subject and in the certificate common name.
 
@@ -85,7 +85,7 @@ The following parameters are optional. Their definitions may be uncommented and 
 | `WORDPRESS_DB_USER` | `wp_user` | MariaDB and WordPress database user |
 | `WORDPRESS_DB_HOST` | `mariadb` | MariaDB hostname; it also determines the MariaDB container name |
 | `WORDPRESS_DB_PORT` | `3306` | WordPress database connection port |
-| `WP_TITLE` | `Inception WordPress` | Initial WordPress site title |
+| `WORDPRESS_TITLE` | `Inception WordPress` | Initial WordPress site title |
 
 If an optional variable is not defined, Compose uses its `:-` fallback. The database entrypoint also requires the database name, database user, and password secret to be available before it initializes MariaDB.
 

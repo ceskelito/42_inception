@@ -1,5 +1,6 @@
 # Table of Contents
 
+- [Table of Contents](#table-of-contents)
 - [Understand what services are provided by the stack](#understand-what-services-are-provided-by-the-stack)
 - [Start and stop the project](#start-and-stop-the-project)
   - [Preparing the project for the first start](#preparing-the-project-for-the-first-start)
@@ -19,6 +20,10 @@
   - [HTTP and TLS check](#http-and-tls-check)
   - [Database check](#database-check)
   - [Troubleshooting](#troubleshooting)
+    - [`make up` reports missing `.env`](#make-up-reports-missing-env)
+    - [`make up` reports missing TLS files](#make-up-reports-missing-tls-files)
+    - [The domain cannot be reached](#the-domain-cannot-be-reached)
+    - [A container is restarting repeatedly](#a-container-is-restarting-repeatedly)
 
 This document explains, in clear and simple terms, how an end user or administrator can:
 
@@ -75,9 +80,9 @@ Set at least:
 - `INCEPTION_USER` to the host login name.
 - `INCEPTION_DATA_HOME` to an absolute path where persistent data will be stored.
 - `NGINX_WP_DOMAIN_NAME` to the local domain used to access WordPress.
-- `WP_ADMIN` and `WP_ADMIN_EMAIL` to the initial WordPress administrator account.
+- `WORDPRESS_ADMIN` and `WORDPRESS_ADMIN_EMAIL` to the initial WordPress administrator account.
 
-`WP_TITLE` is optional and defaults to `Inception WordPress`.
+`WORDPRESS_TITLE` is optional and defaults to `Inception WordPress`.
 
 Generate the database password:
 
@@ -225,7 +230,7 @@ After the initial WordPress installation, open:
 https://<NGINX_WP_DOMAIN_NAME>:443/wp-admin
 ```
 
-Log in with the `WP_ADMIN` username from `srcs/.env` and the password stored in `secrets/wp_admin_password`. These are **not** the MariaDB credentials. The account and password are used only during the initial WordPress installation; changing the secret later does not change an already-installed WordPress account password.
+Log in with the `WORDPRESS_ADMIN` username from `srcs/.env` and the password stored in `secrets/wp_admin_password`. These are **not** the MariaDB credentials. The account and password are used only during the initial WordPress installation; changing the secret later does not change an already-installed WordPress account password.
 
 # Locate and manage credentials
 
@@ -237,7 +242,7 @@ Log in with the `WP_ADMIN` username from `srcs/.env` and the password stored in 
 | WordPress administrator password | `secrets/wp_admin_password` | WordPress initial installation |
 | Database name | `srcs/.env` or `wp_db` default | MariaDB and WordPress |
 | Database user | `srcs/.env` or `wp_user` default | MariaDB and WordPress |
-| WordPress administrator username and email | `WP_ADMIN` and `WP_ADMIN_EMAIL` in `srcs/.env` | WordPress initial installation |
+| WordPress administrator username and email | `WORDPRESS_ADMIN` and `WORDPRESS_ADMIN_EMAIL` in `srcs/.env` | WordPress initial installation |
 | TLS certificate | `secrets/tls_crt` | Nginx |
 | TLS private key | `secrets/tls_key` | Nginx |
 
