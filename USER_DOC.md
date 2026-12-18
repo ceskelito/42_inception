@@ -88,8 +88,8 @@ Generate the database password:
 
 ```bash
 mkdir -p secrets
-openssl rand -base64 32 > secrets/wp_db_password
-openssl rand -base64 32 > secrets/wp_admin_password
+openssl rand hex 32 > secrets/wp_db_password
+openssl rand hex 32 > secrets/wp_admin_password
 chmod 600 secrets/wp_db_password
 chmod 600 secrets/wp_admin_password
 ```
@@ -263,7 +263,7 @@ WORDPRESS_DB_HOST=mariadb
 Change the database password by replacing `secrets/wp_db_password`:
 
 ```bash
-openssl rand -base64 32 > secrets/wp_db_password
+openssl rand hex 32 > secrets/wp_db_password
 chmod 600 secrets/wp_db_password
 ```
 

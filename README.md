@@ -88,8 +88,8 @@ sed -i "s/yourlogin/$USER/" srcs/.env
 
 # Setting up secrets (db/admin passwords and tls certs)
 mkdir -p secrets
-openssl rand -base64 32 > secrets/wp_db_password
-openssl rand -base64 32 > secrets/wp_admin_password
+openssl rand hex 32 > secrets/wp_db_password
+openssl rand hex 32 > secrets/wp_admin_password
 ./make_certs.sh
 
 # Start the project

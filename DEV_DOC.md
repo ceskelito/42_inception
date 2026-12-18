@@ -153,8 +153,8 @@ A database password can be generated locally with:
 
 ```bash
 mkdir -p secrets
-openssl rand -base64 32 > secrets/wp_db_password
-openssl rand -base64 32 > secrets/wp_admin_password
+openssl rand hex 32 > secrets/wp_db_password
+openssl rand hex 32 > secrets/wp_admin_password
 chmod 600 secrets/wp_db_password
 chmod 600 secrets/wp_admin_password
 ```
@@ -196,7 +196,7 @@ The first startup is typically:
 
 ```bash
 cp srcs/env.example srcs/.env
-openssl rand -base64 32 > secrets/wp_db_password
+openssl rand hex 32 > secrets/wp_db_password
 make certs
 make up
 ```
